@@ -1,60 +1,1290 @@
+
+/* ==============================
+   GLOBAL STYLES
+============================== */
+
+* {
+  box-sizing: border-box;
+}
+
 body {
-      font-family: Arial, sans-serif;
-      background: #f2f2f2;
-      margin: 0;
-      padding: 0;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      height: 100vh;
+  font-family: Arial, sans-serif;
+  background: #f2f2f2;
+  margin: 0;
+  padding: 20px 0 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+
+/* ==============================
+   CALCULATOR
+============================== */
+
+.container {
+  background: white;
+  padding: 24px;
+  border-radius: 12px;
+  width: calc(100% - 30px);
+  max-width: 500px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+}
+
+h2 {
+  text-align: center;
+  margin: 0 0 24px;
+}
+
+label {
+  font-size: 14px;
+  margin-top: 16px;
+  display: block;
+  font-weight: 600;
+}
+
+input,
+select,
+button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 6px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 16px;
+}
+
+input:focus,
+select:focus {
+  outline: 2px solid #007bff;
+  border-color: #007bff;
+}
+
+.hint {
+  font-size: 12px;
+  color: #666;
+  line-height: 1.5;
+  margin: 10px 0 0;
+}
+
+button {
+  background: #007bff;
+  color: white;
+  border: none;
+  margin-top: 18px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+button:hover {
+  background: #0056b3;
+}
+
+.result {
+  margin-top: 20px;
+  padding: 14px;
+  background: #e6ffe6;
+  border-radius: 8px;
+  text-align: center;
+  font-weight: bold;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+
+/* ==============================
+   FOOTER
+============================== */
+
+.footer {
+  width: 100%;
+  text-align: center;
+  margin-top: 20px;
+  padding: 15px 10px;
+  color: #666;
+  font-size: 13px;
+  animation: fadeIn 1.2s ease-in-out;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 2;
+}
+
+.footer p {
+  margin: 5px 0;
+}
+
+.footer-tagline {
+  font-size: 12px;
+  color: #888;
+}
+
+.copyright {
+  font-size: 11px;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* ==============================
+   HEART ANIMATION
+============================== */
+
+.heart {
+  display: inline-block;
+  color: #ff4d6d;
+  animation: heartbeat 1.2s infinite;
+}
+
+@keyframes heartbeat {
+  0%, 100% {
+    transform: scale(1);
+  }
+
+  25%, 60% {
+    transform: scale(1.2);
+  }
+
+  40% {
+    transform: scale(1);
+  }
+}
+
+
+/* ==============================
+   DISCO STAGE
+============================== */
+
+.disco-stage {
+  width: 100%;
+  height: 105px;
+  position: relative;
+  overflow: hidden;
+  perspective: 300px;
+}
+
+
+/* ==============================
+   DISCO FLOOR
+============================== */
+
+.disco-floor {
+  position: absolute;
+  bottom: 5px;
+  left: 5%;
+  width: 90%;
+  height: 15px;
+  border-radius: 50%;
+
+  background: linear-gradient(
+    90deg,
+    rgba(0, 123, 255, 0.15),
+    rgba(255, 0, 150, 0.18),
+    rgba(0, 255, 180, 0.15),
+    rgba(255, 200, 0, 0.15)
+  );
+
+  box-shadow:
+    0 0 10px rgba(0, 123, 255, 0.3),
+    0 0 20px rgba(255, 0, 150, 0.2);
+
+  animation: floor-glow 2.5s ease-in-out infinite alternate;
+}
+
+.disco-floor::before {
+  content: "";
+  position: absolute;
+  inset: 2px 0;
+  border-radius: 50%;
+  border-top: 2px solid rgba(255, 255, 255, 0.7);
+  opacity: 0.7;
+}
+
+.floor-light {
+  position: absolute;
+  top: 3px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  animation: floor-light-flash 1.2s infinite alternate;
+}
+
+.light-one {
+  left: 5%;
+  background: #ff3b81;
+  box-shadow: 0 0 10px #ff3b81;
+}
+
+.light-two {
+  left: 20%;
+  background: #00c8ff;
+  box-shadow: 0 0 10px #00c8ff;
+  animation-delay: 0.2s;
+}
+
+.light-three {
+  left: 35%;
+  background: #ffe34d;
+  box-shadow: 0 0 10px #ffe34d;
+  animation-delay: 0.4s;
+}
+
+.light-four {
+  left: 50%;
+  background: #9b5cff;
+  box-shadow: 0 0 10px #9b5cff;
+  animation-delay: 0.6s;
+}
+
+.light-five {
+  left: 65%;
+  background: #00e6a0;
+  box-shadow: 0 0 10px #00e6a0;
+  animation-delay: 0.8s;
+}
+
+.light-six {
+  left: 80%;
+  background: #ff8c42;
+  box-shadow: 0 0 10px #ff8c42;
+  animation-delay: 1s;
+}
+
+.light-seven {
+  left: 95%;
+  background: #ff3b81;
+  box-shadow: 0 0 10px #ff3b81;
+  animation-delay: 0.3s;
+}
+
+@keyframes floor-glow {
+  from {
+    opacity: 0.65;
+    filter: brightness(0.9);
+  }
+
+  to {
+    opacity: 1;
+    filter: brightness(1.4);
+  }
+}
+
+@keyframes floor-light-flash {
+  from {
+    opacity: 0.35;
+    transform: scale(0.7);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1.25);
+  }
+}
+
+
+/* ==============================
+   DANCING CHARACTER
+============================== */
+
+.moonwalker {
+  position: absolute;
+  width: 55px;
+  height: 85px;
+  left: 0;
+  top: 2px;
+  transform-origin: center center;
+  animation: travel 30s linear infinite;
+  z-index: 4;
+}
+
+
+/* HEAD */
+
+.head {
+  position: absolute;
+  width: 19px;
+  height: 21px;
+  top: 3px;
+  left: 18px;
+  background: #d9a078;
+  border-radius: 45% 45% 48% 48%;
+  z-index: 5;
+}
+
+.head::before {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: 0;
+  width: 19px;
+  height: 9px;
+  background: #292929;
+  border-radius: 70% 70% 20% 20%;
+}
+
+
+/* SUNGLASSES */
+
+.sunglasses {
+  position: absolute;
+  width: 21px;
+  height: 7px;
+  top: 8px;
+  left: -1px;
+  z-index: 7;
+
+  background: linear-gradient(
+    90deg,
+    #111 0 43%,
+    transparent 43% 57%,
+    #111 57% 100%
+  );
+
+  border-radius: 3px;
+}
+
+.sunglasses::before,
+.sunglasses::after {
+  content: "";
+  position: absolute;
+  width: 5px;
+  height: 2px;
+  background: #111;
+  top: 1px;
+}
+
+.sunglasses::before {
+  left: -4px;
+}
+
+.sunglasses::after {
+  right: -4px;
+}
+
+
+/* NECK AND BODY */
+
+.neck {
+  position: absolute;
+  top: 22px;
+  left: 25px;
+  width: 6px;
+  height: 7px;
+  background: #d9a078;
+}
+
+.torso {
+  position: absolute;
+  top: 27px;
+  left: 15px;
+  width: 27px;
+  height: 29px;
+  background: #222;
+  border-radius: 8px 8px 5px 5px;
+  transform-origin: center;
+  animation: body-dance 0.7s ease-in-out infinite alternate;
+}
+
+
+/* ARMS */
+
+.arm {
+  position: absolute;
+  top: 29px;
+  width: 7px;
+  height: 20px;
+  background: #222;
+  border-radius: 8px;
+  transform-origin: top center;
+  z-index: 3;
+}
+
+.arm-left {
+  left: 12px;
+  animation: arm-left-dance 0.65s ease-in-out infinite alternate;
+}
+
+.arm-right {
+  left: 39px;
+  animation: arm-right-dance 0.65s ease-in-out infinite alternate;
+}
+
+.forearm {
+  position: absolute;
+  top: 15px;
+  left: 0;
+  width: 6px;
+  height: 17px;
+  background: #d9a078;
+  border-radius: 8px;
+  transform: rotate(10deg);
+  transform-origin: top center;
+}
+
+
+/* THUMBS-UP HAND */
+
+.hand {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  top: 29px;
+  left: -1px;
+  background: #d9a078;
+  border-radius: 50%;
+}
+
+.hand::before {
+  content: "";
+  position: absolute;
+  width: 4px;
+  height: 8px;
+  top: -6px;
+  right: 0;
+  background: #d9a078;
+  border-radius: 4px;
+  transform: rotate(-15deg);
+}
+
+
+/* LEGS */
+
+.leg {
+  position: absolute;
+  top: 51px;
+  width: 9px;
+  height: 19px;
+  background: #292929;
+  border-radius: 5px;
+  transform-origin: top center;
+  z-index: 2;
+}
+
+.leg-left {
+  left: 18px;
+  animation: leg-left-dance 0.55s ease-in-out infinite alternate;
+}
+
+.leg-right {
+  left: 32px;
+  animation: leg-right-dance 0.55s ease-in-out infinite alternate;
+}
+
+
+/* LOWER LEGS AND SHOES */
+
+.shin {
+  position: absolute;
+  top: 15px;
+  left: 1px;
+  width: 7px;
+  height: 17px;
+  background: #292929;
+  border-radius: 5px;
+  transform-origin: top center;
+  animation: shin-dance 0.55s ease-in-out infinite alternate;
+}
+
+.shoe {
+  position: absolute;
+  bottom: -2px;
+  left: -4px;
+  width: 16px;
+  height: 7px;
+  background: #111;
+  border-radius: 5px 8px 3px 3px;
+}
+
+
+/* MUSIC NOTES */
+
+.music-note {
+  position: absolute;
+  top: -17px;
+  color: #007bff;
+  font-size: 23px;
+  font-weight: bold;
+  opacity: 0;
+  animation: music-float 2.5s ease-in-out infinite;
+}
+
+.note-one {
+  left: 2px;
+}
+
+.note-two {
+  left: 40px;
+  animation-delay: 1.2s;
+}
+
+@keyframes music-float {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) rotate(0deg);
+  }
+
+  30% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-25px) rotate(20deg);
+  }
+}
+
+
+/* CHARACTER TRAVEL */
+
+@keyframes travel {
+  0% {
+    left: 0;
+    transform: scale(0.5) rotate(0deg);
+  }
+
+  25% {
+    left: calc(50% - 13.75px);
+    transform: scale(0.5) rotate(0deg);
+  }
+
+  32% {
+    left: calc(50% - 13.75px);
+    transform: scale(0.5) rotate(360deg);
+  }
+
+  45% {
+    left: calc(50% - 13.75px);
+    transform: scale(0.5) rotate(-10deg);
+  }
+
+  60% {
+    left: calc(50% - 13.75px);
+    transform: scale(0.5) rotate(0deg);
+  }
+
+  100% {
+    left: calc(100% - 27.5px);
+    transform: scale(0.5) rotate(0deg);
+  }
+}
+
+
+/* DANCING MOVEMENTS */
+
+@keyframes body-dance {
+  from {
+    transform: rotate(-8deg) translateY(0);
+  }
+
+  to {
+    transform: rotate(8deg) translateY(-4px);
+  }
+}
+
+@keyframes arm-left-dance {
+  from {
+    transform: rotate(35deg);
+  }
+
+  to {
+    transform: rotate(-75deg);
+  }
+}
+
+@keyframes arm-right-dance {
+  from {
+    transform: rotate(-35deg);
+  }
+
+  to {
+    transform: rotate(85deg);
+  }
+}
+
+@keyframes leg-left-dance {
+  from {
+    transform: rotate(25deg);
+  }
+
+  to {
+    transform: rotate(-25deg);
+  }
+}
+
+@keyframes leg-right-dance {
+  from {
+    transform: rotate(-25deg);
+  }
+
+  to {
+    transform: rotate(25deg);
+  }
+}
+
+@keyframes shin-dance {
+  from {
+    transform: rotate(-15deg);
+  }
+
+  to {
+    transform: rotate(20deg);
+  }
+}
+
+
+/* ==============================
+   FLOATING SPARKLES
+============================== */
+
+.sparkle {
+  position: absolute;
+  color: #ffb700;
+  font-size: 18px;
+  opacity: 0;
+  animation: sparkle-float 3s ease-in-out infinite;
+  z-index: 2;
+}
+
+.sparkle-one {
+  left: 15%;
+  top: 20px;
+}
+
+.sparkle-two {
+  left: 35%;
+  top: 5px;
+  animation-delay: 0.8s;
+  color: #00aaff;
+}
+
+.sparkle-three {
+  left: 70%;
+  top: 18px;
+  animation-delay: 1.5s;
+  color: #ff4d9d;
+}
+
+.sparkle-four {
+  left: 88%;
+  top: 5px;
+  animation-delay: 2s;
+  color: #8b5cf6;
+}
+
+@keyframes sparkle-float {
+  0%, 100% {
+    opacity: 0;
+    transform: scale(0.5) rotate(0deg);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.2) rotate(90deg);
+  }
+}
+
+
+/* ==============================
+   CONFETTI
+============================== */
+
+.confetti {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.confetti span {
+  position: absolute;
+  top: -12px;
+  left: 10%;
+  width: 5px;
+  height: 9px;
+  border-radius: 2px;
+  opacity: 0;
+  animation: confetti-fall 5s ease-in infinite;
+}
+
+.confetti span:nth-child(1) {
+  left: 12%;
+  background: #ff4d6d;
+  animation-delay: 0s;
+}
+
+.confetti span:nth-child(2) {
+  left: 23%;
+  background: #00bfff;
+  animation-delay: 1.4s;
+}
+
+.confetti span:nth-child(3) {
+  left: 34%;
+  background: #ffd700;
+  animation-delay: 2.5s;
+}
+
+.confetti span:nth-child(4) {
+  left: 45%;
+  background: #8b5cf6;
+  animation-delay: 0.8s;
+}
+
+.confetti span:nth-child(5) {
+  left: 56%;
+  background: #00c78b;
+  animation-delay: 3s;
+}
+
+.confetti span:nth-child(6) {
+  left: 67%;
+  background: #ff8c42;
+  animation-delay: 1.8s;
+}
+
+.confetti span:nth-child(7) {
+  left: 78%;
+  background: #ff4d6d;
+  animation-delay: 3.8s;
+}
+
+.confetti span:nth-child(8) {
+  left: 89%;
+  background: #00bfff;
+  animation-delay: 2.2s;
+}
+
+.confetti span:nth-child(9) {
+  left: 30%;
+  background: #ffd700;
+  animation-delay: 4.2s;
+}
+
+.confetti span:nth-child(10) {
+  left: 75%;
+  background: #8b5cf6;
+  animation-delay: 0.5s;
+}
+
+@keyframes confetti-fall {
+  0% {
+    opacity: 0;
+    transform: translateY(0) rotate(0deg);
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  85% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(100px) rotate(360deg);
+  }
+}
+
+
+/* ==============================
+   PUPPY COMPANION
+============================== */
+
+.puppy {
+  position: absolute;
+  width: 48px;
+  height: 55px;
+  left: 0;
+  top: 39px;
+  z-index: 3;
+  transform: scale(0.75);
+  transform-origin: center bottom;
+  animation:
+    puppy-follow 30s linear infinite,
+    puppy-body-move 0.6s ease-in-out infinite;
+}
+
+
+/* BODY */
+
+.puppy-body {
+  position: absolute;
+  width: 27px;
+  height: 18px;
+  left: 10px;
+  top: 20px;
+  background: #b87945;
+  border-radius: 50% 50% 40% 40%;
+  transform-origin: center bottom;
+  animation: puppy-natural-bounce 0.55s ease-in-out infinite;
+}
+
+
+/* HEAD */
+
+.puppy-head {
+  position: absolute;
+  width: 25px;
+  height: 24px;
+  left: 23px;
+  top: 5px;
+  background: #c98b57;
+  border-radius: 48% 48% 45% 45%;
+  z-index: 3;
+  transform-origin: bottom left;
+  animation: puppy-look 30s ease-in-out infinite;
+}
+
+
+/* EARS */
+
+.puppy-ear {
+  position: absolute;
+  width: 9px;
+  height: 16px;
+  top: 2px;
+  background: #754329;
+  border-radius: 50%;
+  z-index: -1;
+}
+
+.puppy-ear-left {
+  left: -5px;
+  transform: rotate(25deg);
+}
+
+.puppy-ear-right {
+  right: -5px;
+  transform: rotate(-25deg);
+}
+
+
+/* EYES */
+
+.puppy-eye {
+  position: absolute;
+  top: 8px;
+  width: 3px;
+  height: 4px;
+  background: #222;
+  border-radius: 50%;
+}
+
+.puppy-eye-left {
+  left: 6px;
+}
+
+.puppy-eye-right {
+  right: 6px;
+}
+
+
+/* MUZZLE AND NOSE */
+
+.puppy-muzzle {
+  position: absolute;
+  width: 13px;
+  height: 9px;
+  left: 6px;
+  top: 14px;
+  background: #f4dfc6;
+  border-radius: 50%;
+}
+
+.puppy-nose {
+  position: absolute;
+  width: 5px;
+  height: 4px;
+  left: 10px;
+  top: 14px;
+  background: #292020;
+  border-radius: 50%;
+  z-index: 4;
+}
+
+
+/* TAIL */
+
+.puppy-tail {
+  position: absolute;
+  width: 14px;
+  height: 6px;
+  left: 0;
+  top: 21px;
+  background: #754329;
+  border-radius: 5px;
+  transform-origin: right center;
+  animation: puppy-wag 0.35s ease-in-out infinite alternate;
+}
+
+
+/* ==============================
+   NATURAL FOUR-LEG MOVEMENT
+============================== */
+
+.puppy-leg {
+  position: absolute;
+  top: 32px;
+  width: 6px;
+  height: 11px;
+  background: #754329;
+  border-radius: 5px;
+  transform-origin: 50% 0%;
+  overflow: visible;
+}
+
+/* Lower leg section — creates a small knee joint */
+
+.puppy-leg::after {
+  content: "";
+  position: absolute;
+  top: 7px;
+  left: 0;
+  width: 5px;
+  height: 7px;
+  background: inherit;
+  border-radius: 5px;
+  transform-origin: 50% 0%;
+}
+
+/* Diagonal leg pairs move in opposite directions */
+
+.back-left,
+.front-right {
+  animation: puppy-leg-a 0.65s ease-in-out infinite;
+}
+
+.back-right,
+.front-left {
+  animation: puppy-leg-b 0.65s ease-in-out infinite;
+}
+
+/* The lower sections bend as each leg swings */
+
+.back-left::after,
+.front-right::after {
+  animation: puppy-knee-a 0.65s ease-in-out infinite;
+}
+
+.back-right::after,
+.front-left::after {
+  animation: puppy-knee-b 0.65s ease-in-out infinite;
+}
+
+.back-left {
+  left: 11px;
+  z-index: 1;
+}
+
+.back-right {
+  left: 19px;
+  z-index: 1;
+}
+
+.front-left {
+  left: 28px;
+  z-index: 3;
+}
+
+.front-right {
+  left: 36px;
+  z-index: 3;
+}
+
+
+/* BARK BUBBLE */
+
+.bark {
+  position: absolute;
+  top: -15px;
+  left: 30px;
+  padding: 3px 6px;
+  background: white;
+  color: #ff4d6d;
+  font-size: 9px;
+  font-weight: bold;
+  border: 1px solid #ff4d6d;
+  border-radius: 8px;
+  opacity: 0;
+  white-space: nowrap;
+  animation: puppy-bark 5s ease-in-out infinite;
+  z-index: 5;
+}
+
+.bark::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 5px;
+  width: 7px;
+  height: 7px;
+  background: white;
+  border-right: 1px solid #ff4d6d;
+  border-bottom: 1px solid #ff4d6d;
+  transform: rotate(45deg);
+}
+
+
+/* ==============================
+   PUPPY TRAVEL
+============================== */
+
+@keyframes puppy-follow {
+  0% {
+    left: 0;
+  }
+
+  20% {
+    left: 15%;
+  }
+
+  25% {
+    left: 20%;
+  }
+
+  35% {
+    left: 20%;
+  }
+
+  48% {
+    left: 40%;
+  }
+
+  60% {
+    left: 42%;
+  }
+
+  100% {
+    left: calc(100% - 48px);
+  }
+}
+
+
+/* ==============================
+   PUPPY BODY MOVEMENT
+============================== */
+
+@keyframes puppy-body-move {
+  0%, 24%, 35%, 48%, 60%, 100% {
+    transform: scale(0.75) translateY(0);
+  }
+
+  26%, 28%, 30%, 32%, 34% {
+    transform: scale(0.75) translateY(-2px);
+  }
+
+  38%, 42%, 46% {
+    transform: scale(0.75) translateY(-5px);
+  }
+}
+
+@keyframes puppy-natural-bounce {
+  0%, 100% {
+    transform: translateY(0) rotate(-1deg);
+  }
+
+  25% {
+    transform: translateY(-2px) rotate(1deg);
+  }
+
+  50% {
+    transform: translateY(0) rotate(-1deg);
+  }
+
+  75% {
+    transform: translateY(-2px) rotate(1deg);
+  }
+}
+
+
+/* ==============================
+   PUPPY LOOKING AT DANCER
+============================== */
+
+@keyframes puppy-look {
+  0%, 24% {
+    transform: rotate(0deg);
+  }
+
+  27% {
+    transform: rotate(-18deg);
+  }
+
+  32% {
+    transform: rotate(-25deg);
+  }
+
+  35% {
+    transform: rotate(-18deg);
+  }
+
+  40%, 100% {
+    transform: rotate(0deg);
+  }
+}
+
+
+/* ==============================
+   PUPPY LEG AND KNEE MOVEMENTS
+============================== */
+
+/* First diagonal pair: back-left and front-right */
+
+@keyframes puppy-leg-a {
+  0%, 100% {
+    transform: rotate(22deg) translateY(0);
+  }
+
+  50% {
+    transform: rotate(-22deg) translateY(-1px);
+  }
+}
+
+@keyframes puppy-knee-a {
+  0%, 100% {
+    transform: rotate(-32deg);
+  }
+
+  50% {
+    transform: rotate(28deg);
+  }
+}
+
+/* Opposite diagonal pair: back-right and front-left */
+
+@keyframes puppy-leg-b {
+  0%, 100% {
+    transform: rotate(-22deg) translateY(-1px);
+  }
+
+  50% {
+    transform: rotate(22deg) translateY(0);
+  }
+}
+
+@keyframes puppy-knee-b {
+  0%, 100% {
+    transform: rotate(28deg);
+  }
+
+  50% {
+    transform: rotate(-32deg);
+  }
+}
+
+
+/* ==============================
+   PUPPY TAIL
+============================== */
+
+@keyframes puppy-wag {
+  from {
+    transform: rotate(-35deg);
+  }
+
+  to {
+    transform: rotate(35deg);
+  }
+}
+
+
+/* ==============================
+   PUPPY BARKING
+============================== */
+
+@keyframes puppy-bark {
+  0%, 12%, 100% {
+    opacity: 0;
+    transform: scale(0.6) translateY(5px);
+  }
+
+  16%, 25% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+
+  30% {
+    opacity: 0;
+    transform: scale(0.8) translateY(-3px);
+  }
+}
+
+
+/* ==============================
+   MOBILE RESPONSIVENESS
+============================== */
+
+@media (max-width: 480px) {
+  body {
+    padding-top: 14px;
+  }
+
+  .container {
+    padding: 20px;
+  }
+
+  .disco-stage {
+    height: 100px;
+  }
+}
+
+
+/* ==============================
+   ACCESSIBILITY
+============================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (max-width: 600px) {
+  @keyframes puppy-follow {
+    0% {
+      left: 0;
     }
 
-    .container {
-      background: white;
-      padding: 20px;
-      border-radius: 12px;
-      width: 90%;
-      max-width: 400px;
-      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    20% {
+      left: 15%;
     }
 
-    h2 {
-      text-align: center;
-      margin-bottom: 20px;
+    25% {
+      left: calc(50% - 90px);
     }
 
-    label {
-      font-size: 14px;
-      margin-top: 10px;
-      display: block;
+    35% {
+      left: calc(50% - 90px);
     }
 
-    input, select, button {
-      width: 100%;
-      padding: 10px;
-      margin-top: 5px;
-      border-radius: 8px;
-      border: 1px solid #ccc;
-      font-size: 16px;
+    48% {
+      left: calc(50% - 90px);
     }
 
-    button {
-      background: #007bff;
-      color: white;
-      border: none;
-      margin-top: 15px;
-      cursor: pointer;
+    60% {
+      left: calc(50% - 90px);
     }
 
-    button:hover {
-      background: #0056b3;
+    100% {
+      left: calc(100% - 48px);
     }
-
-    .result {
-      margin-top: 20px;
-      padding: 10px;
-      background: #e6ffe6;
-      border-radius: 8px;
-      text-align: center;
-      font-weight: bold;
-    }
+  }
+}

@@ -1,39 +1,163 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <title>Discount Calculator</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="style.css" />
-  </head>
-  <body>
-    <div class="container">
-      <h2>💸 Discount Calculator</h2>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Discount Calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
 
-      <label>Price of 1 Item (₹)</label>
-      <input type="number" id="price" placeholder="Enter price" />
+  <!-- CALCULATOR -->
+  <div class="container">
+    <h2>💸 Discount Calculator</h2>
 
-      <label>Number of Items</label>
-      <select id="quantity">
-        <option value="1">1 item</option>
-        <option value="2">2 items</option>
-        <option value="3">3 items</option>
-        <option value="4">4 items</option>
-        <option value="5">5 items</option>
-        <option value="10">10 items</option>
-      </select>
+    <label for="price">Price of 1 Item (₹)</label>
+    <input
+      type="number"
+      id="price"
+      placeholder="Enter item price"
+      min="0.01"
+      step="0.01"
+    >
 
-      <label>Final Price (₹)</label>
-      <input
-        type="number"
-        id="final"
-        placeholder="Enter final price after discount"
-      />
+    <label for="quantity">Number of Items</label>
+    <select id="quantity">
+      <option value="1">1 item</option>
+      <option value="2">2 items</option>
+      <option value="3">3 items</option>
+      <option value="4">4 items</option>
+      <option value="5">5 items</option>
+      <option value="10">10 items</option>
+    </select>
 
-      <button onclick="calculate()">Calculate</button>
+    <label for="final">Target Final Price (₹)</label>
+    <input
+      type="number"
+      id="final"
+      placeholder="Enter desired final price"
+      min="0"
+      step="0.01"
+    >
 
-      <div class="result" id="result">Result will appear here</div>
+    <p class="hint">
+      Final price can be from the target amount up to ₹0.99 above it.
+    </p>
+
+    <button type="button" onclick="calculate()">
+      Calculate Discount
+    </button>
+
+    <div class="result" id="result" aria-live="polite">
+      Your result will appear here
     </div>
-    <script src="script.js"></script>
-  </body>
+  </div>
+
+
+  <!-- FOOTER -->
+  <footer class="footer">
+
+    <div class="disco-stage">
+
+      <!-- SPARKLES -->
+      <span class="sparkle sparkle-one">✦</span>
+      <span class="sparkle sparkle-two">✧</span>
+      <span class="sparkle sparkle-three">✦</span>
+      <span class="sparkle sparkle-four">✧</span>
+
+      <!-- CONFETTI -->
+      <div class="confetti">
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+
+      <!-- DANCING CHARACTER -->
+      <div class="moonwalker">
+
+        <div class="head">
+          <div class="sunglasses"></div>
+        </div>
+
+        <div class="neck"></div>
+        <div class="torso"></div>
+
+        <div class="arm arm-left">
+          <div class="forearm"></div>
+        </div>
+
+        <div class="arm arm-right">
+          <div class="forearm"></div>
+          <div class="hand"></div>
+        </div>
+
+        <div class="leg leg-left">
+          <div class="shin">
+            <div class="shoe"></div>
+          </div>
+        </div>
+
+        <div class="leg leg-right">
+          <div class="shin">
+            <div class="shoe"></div>
+          </div>
+        </div>
+
+        <span class="music-note note-one">♪</span>
+        <span class="music-note note-two">♫</span>
+      </div>
+
+
+      <!-- PUPPY COMPANION -->
+      <div class="puppy">
+
+        <div class="bark">WOOF!</div>
+
+        <div class="puppy-tail"></div>
+        <div class="puppy-body"></div>
+
+        <!-- FOUR LEGS -->
+        <div class="puppy-leg back-left"></div>
+        <div class="puppy-leg back-right"></div>
+        <div class="puppy-leg front-left"></div>
+        <div class="puppy-leg front-right"></div>
+
+        <!-- HEAD -->
+        <div class="puppy-head">
+          <div class="puppy-ear puppy-ear-left"></div>
+          <div class="puppy-ear puppy-ear-right"></div>
+
+          <div class="puppy-eye puppy-eye-left"></div>
+          <div class="puppy-eye puppy-eye-right"></div>
+
+          <div class="puppy-muzzle"></div>
+          <div class="puppy-nose"></div>
+        </div>
+
+      </div>
+
+
+      <!-- DISCO FLOOR -->
+      <div class="disco-floor">
+        <span class="floor-light light-one"></span>
+        <span class="floor-light light-two"></span>
+        <span class="floor-light light-three"></span>
+        <span class="floor-light light-four"></span>
+        <span class="floor-light light-five"></span>
+        <span class="floor-light light-six"></span>
+        <span class="floor-light light-seven"></span>
+      </div>
+
+    </div>
+
+    <!-- FOOTER TEXT -->
+    <p>Made with <span class="heart">♥</span> for easier billing</p>
+    <p class="footer-tagline">Simple • Fast • Convenient</p>
+    <p class="copyright">© 2026 Discount Calculator</p>
+
+  </footer>
+
+  <script src="script.js"></script>
+
+</body>
 </html>
