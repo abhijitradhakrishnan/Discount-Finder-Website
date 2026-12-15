@@ -20,7 +20,6 @@ function Navbar({ onNavigate, activePage }) {
         {menuOpen ? "✕" : "☰"}
       </button>
 
-      {/* Branding  */}
       {/* <div className="navbar-brand">
         <span>🧮</span>
         <h2>Discount Finder</h2>
@@ -38,7 +37,14 @@ function Navbar({ onNavigate, activePage }) {
           className={activePage === "working-hours" ? "active" : ""}
           onClick={() => handleNavigation("working-hours")}
         >
-          Working Hours Calculator
+          Time Calculator
+        </button>
+
+        <button
+          className={activePage === "monthly-tracker" ? "active" : ""}
+          onClick={() => handleNavigation("monthly-tracker")}
+        >
+          Monthly Tracker
         </button>
       </div>
     </nav>
