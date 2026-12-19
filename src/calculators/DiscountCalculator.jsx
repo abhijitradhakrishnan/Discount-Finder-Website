@@ -7,6 +7,25 @@ function DiscountCalculator() {
   const [target, setTarget] = useState("");
   const [result, setResult] = useState(null);
 
+  // Move to the next field when Enter is pressed
+  function handleEnter(e) {
+    if (e.key !== "Enter") return;
+
+    e.preventDefault();
+
+    const container = e.currentTarget.closest(".calculator-container");
+
+    const fields = Array.from(
+      container.querySelectorAll("input, select, button")
+    );
+
+    const currentIndex = fields.indexOf(e.currentTarget);
+
+    if (currentIndex !== -1 && fields[currentIndex + 1]) {
+      fields[currentIndex + 1].focus();
+    }
+  }
+
   function calculate() {
     const itemPrice = Number(price);
     const itemQuantity = Number(quantity);
@@ -96,6 +115,7 @@ function DiscountCalculator() {
           step="0.01"
           value={price}
           onChange={(e) => setPrice(e.target.value)}
+          onKeyDown={handleEnter}
         />
       </div>
 
@@ -105,6 +125,7 @@ function DiscountCalculator() {
           id="quantity"
           value={quantity}
           onChange={(e) => setQuantity(e.target.value)}
+          onKeyDown={handleEnter}
         >
           <option value="1">1 item</option>
           <option value="2">2 items</option>
@@ -125,6 +146,7 @@ function DiscountCalculator() {
           step="0.01"
           value={target}
           onChange={(e) => setTarget(e.target.value)}
+          onKeyDown={handleEnter}
         />
       </div>
 
