@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 
 function DiscountCalculator() {
   const [price, setPrice] = useState("");
@@ -7,9 +7,23 @@ function DiscountCalculator() {
   const [target, setTarget] = useState("");
   const [result, setResult] = useState(null);
 
-  // Move to the next field when Enter is pressed
-  function handleEnter(e) {
-    if (e.key !== "Enter") return;
+  const resultRef = useRef(null);
+
+  // Automatically scroll to the result after calculation
+  useEffect(() => {
+    if (result) {
+      resultRef.current?.scrollIntoView({
+        behavior: "smooth",
+        block: "center",
+      });
+    }
+  }, [result]);
+
+  // Keyboard navigation between all fields and the Calculate button
+  function handleKeyboardNavigation(e) {
+    const allowedKeys = ["Enter", "ArrowDown", "ArrowUp"];
+
+    if (!allowedKeys.includes(e.key)) return;
 
     e.preventDefault();
 
@@ -21,9 +35,30 @@ function DiscountCalculator() {
 
     const currentIndex = fields.indexOf(e.currentTarget);
 
-    if (currentIndex !== -1 && fields[currentIndex + 1]) {
-      fields[currentIndex + 1].focus();
+    if (currentIndex === -1) return;
+
+    // Enter on Calculate button runs the calculation
+    if (e.currentTarget.tagName === "BUTTON" && e.key === "Enter") {
+      calculate();
+      return;
     }
+
+    // Determine the next or previous field
+    let nextIndex =
+      e.key === "ArrowUp"
+        ? currentIndex - 1
+        : currentIndex + 1;
+
+    // Loop navigation
+    if (nextIndex >= fields.length) {
+      nextIndex = 0;
+    }
+
+    if (nextIndex < 0) {
+      nextIndex = fields.length - 1;
+    }
+
+    fields[nextIndex].focus();
   }
 
   function calculate() {
@@ -115,7 +150,7 @@ function DiscountCalculator() {
           step="0.01"
           value={price}
           onChange={(e) => setPrice(e.target.value)}
-          onKeyDown={handleEnter}
+          onKeyDown={handleKeyboardNavigation}
         />
       </div>
 
@@ -125,7 +160,7 @@ function DiscountCalculator() {
           id="quantity"
           value={quantity}
           onChange={(e) => setQuantity(e.target.value)}
-          onKeyDown={handleEnter}
+          onKeyDown={handleKeyboardNavigation}
         >
           <option value="1">1 item</option>
           <option value="2">2 items</option>
@@ -146,7 +181,7 @@ function DiscountCalculator() {
           step="0.01"
           value={target}
           onChange={(e) => setTarget(e.target.value)}
-          onKeyDown={handleEnter}
+          onKeyDown={handleKeyboardNavigation}
         />
       </div>
 
@@ -154,11 +189,16 @@ function DiscountCalculator() {
         Final price can be from the target amount up to ₹0.99 above it.
       </p>
 
-      <button type="button" onClick={calculate}>
+      <button
+        type="button"
+        onClick={calculate}
+        onKeyDown={handleKeyboardNavigation}
+      >
         Calculate Discount
       </button>
 
       <div
+        ref={resultRef}
         className={`result ${result?.type || ""}`}
         aria-live="polite"
       >

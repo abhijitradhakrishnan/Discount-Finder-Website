@@ -1,5 +1,5 @@
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 function getCurrentMonth() {
   const now = new Date();
@@ -69,6 +69,8 @@ function MonthlyTracker() {
   const [selectedMonth, setSelectedMonth] = useState(getCurrentMonth());
   const [newEmployeeName, setNewEmployeeName] = useState("");
   const [editingName, setEditingName] = useState("");
+
+  const summaryRef = useRef(null);
 
   // Save employee list
   useEffect(() => {
@@ -236,7 +238,7 @@ function MonthlyTracker() {
     updateDays(updated);
   }
 
-  // Press Enter to move to the next time field
+  // Enter moves to the next time field
   function handleEnter(e) {
     if (e.key !== "Enter") return;
 
@@ -249,9 +251,27 @@ function MonthlyTracker() {
     );
 
     const currentIndex = inputs.indexOf(e.currentTarget);
+    const nextInput = inputs[currentIndex + 1];
 
-    if (currentIndex !== -1 && inputs[currentIndex + 1]) {
-      inputs[currentIndex + 1].focus();
+    if (nextInput) {
+      nextInput.focus({ preventScroll: true });
+
+      nextInput.scrollIntoView({
+        behavior: "smooth",
+        block: "nearest",
+      });
+
+      return;
+    }
+
+    // Final time field of Day 30: return to Monthly Summary
+    if (summaryRef.current) {
+      summaryRef.current.focus({ preventScroll: true });
+
+      summaryRef.current.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
     }
   }
 
@@ -430,7 +450,11 @@ function MonthlyTracker() {
           </div>
 
           {/* Monthly Summary */}
-          <section className="monthly-summary">
+          <section
+            className="monthly-summary"
+            ref={summaryRef}
+            tabIndex={-1}
+          >
             <h3>Monthly Summary — {selectedEmployee.name}</h3>
 
             <div className="summary-grid">
