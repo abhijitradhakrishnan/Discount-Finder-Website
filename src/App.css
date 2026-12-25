@@ -1,457 +1,1270 @@
+/* =========================================
+   GLOBAL RESET
+========================================= */
 
-.calculator-container {
-  background: white;
-  padding: 24px;
-  border-radius: 12px;
-  width: calc(100% - 30px);
-  max-width: 500px;
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-  margin: 30px auto;
+* {
+  box-sizing: border-box;
 }
 
-.calculator-container h2 {
-  text-align: center;
-  margin: 0 0 24px;
-}
-
-.form-group {
-  margin-top: 16px;
-}
-
-.form-group label {
-  font-size: 14px;
-  display: block;
-  margin-bottom: 6px;
-  font-weight: 600;
-}
-
-.form-group input,
-.form-group select {
+html {
   width: 100%;
-  padding: 12px;
-  border-radius: 8px;
-  border: 1px solid #ccc;
-  font-size: 16px;
-  background: white;
+  min-height: 100%;
+  scroll-behavior: smooth;
 }
 
-.form-group input:focus,
-.form-group select:focus {
-  outline: 2px solid #007bff;
-  border-color: #007bff;
-}
-
-.hint {
-  font-size: 12px;
-  color: #666;
-  line-height: 1.5;
-  margin: 10px 0 0;
-}
-
-.calculator-container button {
+body {
   width: 100%;
-  padding: 12px;
-  border-radius: 8px;
-  border: none;
-  font-size: 16px;
-  margin-top: 18px;
-  background: #007bff;
-  color: white;
-  cursor: pointer;
-  font-weight: bold;
+  min-height: 100vh;
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f1f5f9;
+  color: #1e293b;
 }
 
-.calculator-container button:hover {
-  background: #0056b3;
+#root {
+  width: 100%;
+  min-height: 100vh;
 }
 
-.result {
-  margin-top: 20px;
-  padding: 14px;
-  background: #e6ffe6;
-  border-radius: 8px;
-  text-align: center;
-  font-weight: bold;
-  line-height: 1.8;
-  overflow-wrap: anywhere;
+button,
+input,
+select {
+  font: inherit;
 }
 
-.result p {
-  margin: 4px 0;
+/* =========================================
+   APPLICATION
+========================================= */
+
+.app {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  padding-bottom: 40px;
+  background: transparent;
 }
 
-.result hr {
-  border: none;
-  border-top: 1px solid #b8dcb8;
-  margin: 12px 0;
-}
+/* =========================================
+   NAVBAR
+========================================= */
 
-.result.error {
-  background: #ffe6e6;
-  color: #b42318;
-}
-
-@media (max-width: 480px) {
-  .calculator-container {
-    padding: 20px;
-  }
-}
-
-
-/* Navbar */
 .navbar {
-  width: 100%;
-  min-height: 65px;
-  background: #ffffff;
+  position: relative;
+  z-index: 100;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 6%;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-  position: relative;
-  z-index: 100;
+  width: 100%;
+  min-height: 65px;
+  padding: 12px 24px;
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
 }
 
-.navbar-brand {
+.navbar-brand,
+.navbar-logo {
+  font-size: 20px;
+  font-weight: 700;
+  color: #2563eb;
+  text-decoration: none;
+}
+
+.navbar-links,
+.nav-links {
   display: flex;
   align-items: center;
   gap: 10px;
 }
 
-.navbar-brand span {
-  font-size: 25px;
-}
-
-.navbar-brand h2 {
-  font-size: 20px;
-  margin: 0;
-  color: #222;
-}
-
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
+.navbar button,
+.navbar-links button,
 .nav-links button {
+  width: auto;
+  padding: 9px 15px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #334155;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.2s, color 0.2s;
+}
+
+.navbar button:hover,
+.navbar-links button:hover,
+.nav-links button:hover {
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.navbar button.active,
+.navbar-links button.active,
+.nav-links button.active {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.hamburger,
+.menu-toggle,
+.nav-toggle {
+  display: none;
+  width: auto;
+  padding: 8px;
   border: none;
   background: transparent;
-  padding: 10px 14px;
-  font-size: 14px;
+  color: #1e293b;
+  font-size: 24px;
   cursor: pointer;
-  border-radius: 6px;
-  color: #333;
+}
+
+/* =========================================
+   CALCULATOR CONTAINER
+========================================= */
+
+.calculator-container {
+  width: min(92%, 500px);
+  margin: 45px auto 0;
+  padding: 25px;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
+}
+
+.calculator-container h1,
+.calculator-container h2 {
+  margin: 0 0 20px;
+  text-align: center;
+  color: #1e293b;
+}
+
+.calculator-container h1 {
+  font-size: 26px;
+}
+
+.calculator-container h2 {
+  font-size: 24px;
+}
+
+.calculator-container p {
+  line-height: 1.5;
+}
+
+/* =========================================
+   FORM ELEMENTS
+========================================= */
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 16px;
+}
+
+.form-group label,
+.calculator-container label {
+  color: #334155;
+  font-size: 14px;
   font-weight: 600;
 }
 
-.nav-links button:hover,
-.nav-links button.active {
-  background: #e8f1ff;
-  color: #007bff;
+.calculator-container input,
+.calculator-container select {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  outline: none;
+  background: #ffffff;
+  color: #1e293b;
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
 
-.menu-toggle {
-  display: none;
+.calculator-container input:focus,
+.calculator-container select:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.calculator-container input::placeholder {
+  color: #94a3b8;
+}
+
+.calculator-container input:disabled,
+.calculator-container select:disabled {
+  background: #f1f5f9;
+  color: #94a3b8;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.calculator-container button {
+  min-height: 42px;
+  padding: 10px 16px;
   border: none;
-  background: transparent;
-  font-size: 27px;
+  border-radius: 8px;
+  background: #2563eb;
+  color: #ffffff;
+  font-weight: 600;
   cursor: pointer;
-  color: #222;
+  transition: background 0.2s, transform 0.15s;
 }
 
-@media (max-width: 650px) {
-  .navbar {
-    padding: 0 18px;
-  }
-
-  .menu-toggle {
-    display: block;
-  }
-
-  .nav-links {
-    display: none;
-    position: absolute;
-    top: 65px;
-    left: 0;
-    width: 100%;
-    background: white;
-    flex-direction: column;
-    align-items: stretch;
-    padding: 12px 18px;
-    box-shadow: 0 5px 8px rgba(0, 0, 0, 0.08);
-  }
-
-  .nav-links.open {
-    display: flex;
-  }
-
-  .nav-links button {
-    text-align: left;
-    width: 100%;
-  }
+.calculator-container button:hover {
+  background: #1d4ed8;
 }
 
-
-/* Monthly Work & Outing Tracker */
-
-.tracker-description {
-  color: #666;
-  margin-bottom: 20px;
+.calculator-container button:active {
+  transform: scale(0.98);
 }
 
-.monthly-summary {
-  background: #f3f6fb;
-  padding: 18px;
-  border-radius: 12px;
-  margin-bottom: 25px;
+.calculator-container button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
 }
 
-.monthly-summary h3 {
-  margin: 0 0 15px;
+.calculator-container button[type="submit"] {
+  width: 100%;
 }
 
-.summary-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
+.calculator-container .secondary-button {
+  background: #e2e8f0;
+  color: #334155;
 }
 
-.summary-card {
-  background: white;
-  padding: 15px;
-  border-radius: 9px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+.calculator-container .secondary-button:hover {
+  background: #cbd5e1;
 }
 
-.summary-card span {
-  font-size: 13px;
-  color: #666;
-}
+/* =========================================
+   RESULTS
+========================================= */
 
-.summary-card strong {
-  font-size: 19px;
-  color: #1769aa;
-}
-
-.tracker-warning {
-  color: #a15c00;
-  background: #fff3d6;
-  padding: 10px;
-  border-radius: 6px;
-  font-size: 13px;
-}
-
-.days-list {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-}
-
-.tracker-day {
-  border: 1px solid #e2e6ed;
-  border-radius: 10px;
+.result,
+.result-box,
+.calculation-result {
+  margin-top: 20px;
   padding: 16px;
+  border: 1px solid #bfdbfe;
+  border-radius: 10px;
+  background: #eff6ff;
+  color: #1e40af;
+  line-height: 1.6;
 }
 
-.tracker-day h3 {
-  margin: 0 0 15px;
-  color: #1769aa;
+.result h3,
+.result-box h3,
+.calculation-result h3 {
+  margin: 0 0 10px;
 }
 
-.tracker-time-grid,
-.outing-row {
+.result p,
+.result-box p,
+.calculation-result p {
+  margin: 6px 0;
+}
+
+.error,
+.error-message {
+  margin-top: 12px;
+  color: #dc2626;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* =========================================
+   WORKING HOURS CALCULATOR
+========================================= */
+
+.working-hours {
+  width: min(92%, 550px);
+}
+
+.time-grid,
+.time-inputs {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
 }
 
+/* =========================================
+   MONTHLY TRACKER
+========================================= */
+
+.monthly-tracker {
+  width: min(94%, 900px);
+  max-width: 900px;
+}
+
+.tracker-description {
+  margin: 0 0 22px;
+  text-align: center;
+  color: #64748b;
+}
+
+.tracker-empty {
+  margin: 20px 0;
+  padding: 18px;
+  border-radius: 8px;
+  background: #f8fafc;
+  text-align: center;
+  color: #64748b;
+}
+
+/* =========================================
+   EMPLOYEE MANAGEMENT
+========================================= */
+
+.employee-section {
+  margin-bottom: 22px;
+  padding: 18px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #f8fafc;
+}
+
+.employee-section h3 {
+  margin: 0 0 15px;
+  font-size: 18px;
+}
+
+.employee-add-form,
+.employee-edit-form {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.employee-add-form input,
+.employee-edit-form input {
+  flex: 1;
+}
+
+.employee-add-form button,
+.employee-edit-form button {
+  flex-shrink: 0;
+  width: auto !important;
+}
+
+.employee-name-area {
+  margin-top: 14px;
+}
+
+.employee-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.calculator-container .delete-employee {
+  background: #dc2626;
+  color: #ffffff;
+}
+
+.calculator-container .delete-employee:hover {
+  background: #b91c1c;
+}
+
+.name-locked {
+  padding: 12px;
+  border-radius: 8px;
+  background: #e2e8f0;
+  color: #334155;
+}
+
+/* =========================================
+   MONTH SELECTOR
+========================================= */
+
+.month-selector {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+/* =========================================
+   MONTHLY SUMMARY
+========================================= */
+
+.monthly-summary {
+  margin-bottom: 24px;
+  padding: 18px;
+  border: 1px solid #dbeafe;
+  border-radius: 12px;
+  background: #eff6ff;
+}
+
+.monthly-summary h3 {
+  margin: 0 0 15px;
+  color: #1e40af;
+  font-size: 18px;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.summary-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px;
+  border: 1px solid #dbeafe;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.summary-card span {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.summary-card strong {
+  color: #2563eb;
+  font-size: 20px;
+  overflow-wrap: anywhere;
+}
+
+/* =========================================
+   DAILY TRACKER
+========================================= */
+
+.days-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.tracker-day {
+  padding: 18px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.tracker-day h3 {
+  margin: 0 0 15px;
+  font-size: 18px;
+}
+
+.tracker-time-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+/* =========================================
+   OUTINGS
+========================================= */
+
 .outing-section {
-  border-top: 1px solid #e5e5e5;
-  margin-top: 15px;
-  padding-top: 15px;
+  margin-top: 14px;
+  padding: 14px;
+  border-radius: 10px;
+  background: #f8fafc;
 }
 
 .outing-section h4 {
   margin: 0 0 12px;
+  color: #334155;
 }
 
 .outing-row {
-  align-items: end;
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
   margin-bottom: 12px;
 }
 
-.remove-outing {
-  grid-column: 1 / -1;
-  justify-self: end;
-  border: none;
-  background: #ffe8e8;
-  color: #c62828;
-  padding: 7px 12px;
-  border-radius: 6px;
-  cursor: pointer;
+.outing-row .form-group {
+  flex: 1;
+  margin-bottom: 0;
 }
 
-.add-outing {
-  border: 1px solid #1769aa;
-  color: #1769aa;
-  background: white;
-  padding: 9px 14px;
-  border-radius: 6px;
-  cursor: pointer;
+.outing-row button {
+  flex-shrink: 0;
+  width: auto;
 }
 
-.daily-summary {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  border-top: 1px solid #e5e5e5;
-  margin-top: 15px;
-  padding-top: 12px;
-  font-size: 13px;
+.calculator-container .remove-outing {
+  background: #fee2e2;
+  color: #dc2626;
 }
 
-.daily-summary strong {
-  color: #1769aa;
+.calculator-container .remove-outing:hover {
+  background: #fecaca;
 }
 
-@media (max-width: 500px) {
+/* =========================================
+   DAILY SUMMARY
+========================================= */
+
+.day-summary,
+.tracker-summary {
+  margin-top: 14px;
+  padding: 12px;
+  border-radius: 8px;
+  background: #eff6ff;
+  color: #334155;
+}
+
+.day-summary p,
+.tracker-summary p {
+  margin: 5px 0;
+}
+
+.invalid,
+.warning {
+  color: #dc2626;
+  font-weight: 600;
+}
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 768px) {
+  .navbar {
+    padding: 10px 15px;
+  }
+
+  .navbar-links,
+  .nav-links {
+    gap: 4px;
+  }
+
+  .navbar button,
+  .navbar-links button,
+  .nav-links button {
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+
   .summary-grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .app {
+    padding-bottom: 25px;
   }
 
-  .summary-card {
-    padding: 11px;
+  .calculator-container {
+    width: 94%;
+    margin-top: 25px;
+    padding: 18px;
   }
 
-  .summary-card strong {
-    font-size: 16px;
+  .calculator-container h1 {
+    font-size: 23px;
+  }
+
+  .calculator-container h2 {
+    font-size: 21px;
+  }
+
+  .employee-add-form,
+  .employee-edit-form {
+    flex-wrap: wrap;
+  }
+
+  .employee-add-form input,
+  .employee-edit-form input {
+    flex-basis: 100%;
+  }
+
+  .outing-row {
+    gap: 7px;
+  }
+
+  .outing-row button {
+    padding: 8px;
+    font-size: 12px;
   }
 
   .tracker-day {
     padding: 12px;
   }
 
-  .tracker-time-grid,
-  .outing-row {
-    grid-template-columns: 1fr;
+  .summary-card {
+    padding: 10px;
   }
 
-  .daily-summary {
-    flex-direction: column;
-    gap: 7px;
+  .summary-card strong {
+    font-size: 17px;
   }
 }
 
+/* =========================================
+   SEASONAL THEME SYSTEM
+   FULL WEBSITE BACKGROUND
+========================================= */
 
-/* Month Selector */
+.seasonal-theme {
+  position: relative;
+  isolation: isolate;
 
-.month-selector {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin: 20px 0;
-}
-
-.month-selector label {
-  font-weight: 600;
-}
-
-.month-selector input {
   width: 100%;
-  max-width: 250px;
-  padding: 11px;
-  border: 1px solid #ccc;
-  border-radius: 7px;
-  font-size: 15px;
-  background: white;
+  min-height: 100vh;
+
+  padding-bottom: 40px;
+
+  background: #f1f5f9;
+}
+
+/* Christmas background */
+
+.theme-christmas {
+  background-color: #07182b;
+
+  background-image:
+    linear-gradient(
+      rgba(4, 15, 35, 0.18),
+      rgba(4, 15, 35, 0.18)
+    ),
+    var(--theme-background);
+
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* Application content */
+
+.app-content {
+  position: relative;
+  z-index: 2;
+
+  width: 100%;
+  min-height: 100vh;
+
+  background: transparent;
+}
+
+/* =========================================
+   CHRISTMAS TRANSPARENT NAVBAR
+========================================= */
+
+.theme-christmas .navbar {
+  background: rgba(8, 24, 45, 0.25);
+
+  border-bottom:
+    1px solid rgba(255, 255, 255, 0.25);
+
+  box-shadow:
+    0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+.theme-christmas .navbar-brand,
+.theme-christmas .navbar-logo {
+  color: #ffffff;
+
+  text-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.65);
+}
+
+.theme-christmas .navbar button,
+.theme-christmas .navbar-links button,
+.theme-christmas .nav-links button {
+  background: transparent;
+
+  color: #ffffff;
+
+  border: 1px solid transparent;
+
+  text-shadow:
+    0 1px 4px rgba(0, 0, 0, 0.65);
+}
+
+.theme-christmas .navbar button:hover,
+.theme-christmas .navbar-links button:hover,
+.theme-christmas .nav-links button:hover {
+  background: rgba(255, 255, 255, 0.16);
+
+  color: #ffffff;
+}
+
+.theme-christmas .navbar button.active,
+.theme-christmas .navbar-links button.active,
+.theme-christmas .nav-links button.active {
+  background: rgba(255, 255, 255, 0.25);
+
+  border-color: rgba(255, 255, 255, 0.55);
+
+  color: #ffffff;
+}
+
+.theme-christmas .hamburger,
+.theme-christmas .menu-toggle,
+.theme-christmas .nav-toggle {
+  color: #ffffff;
+}
+
+/* =========================================
+   CHRISTMAS TRANSPARENT CALCULATOR
+========================================= */
+
+.theme-christmas .calculator-container {
+  background: rgba(8, 25, 45, 0.38);
+
+  border: 1px solid rgba(255, 255, 255, 0.35);
+
+  box-shadow:
+    0 10px 35px rgba(0, 0, 0, 0.28);
+
+  backdrop-filter: blur(3px);
+
+  -webkit-backdrop-filter: blur(3px);
+}
+
+/* Nested transparent surfaces */
+
+.theme-christmas .tracker-empty,
+.theme-christmas .employee-section,
+.theme-christmas .monthly-summary,
+.theme-christmas .summary-card,
+.theme-christmas .tracker-day,
+.theme-christmas .outing-section,
+.theme-christmas .day-summary,
+.theme-christmas .tracker-summary,
+.theme-christmas .result,
+.theme-christmas .result-box,
+.theme-christmas .calculation-result,
+.theme-christmas .name-locked {
+  background: rgba(255, 255, 255, 0.08);
+
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+/* =========================================
+   CHRISTMAS TEXT
+========================================= */
+
+.theme-christmas .calculator-container,
+.theme-christmas .calculator-container h1,
+.theme-christmas .calculator-container h2,
+.theme-christmas .calculator-container h3,
+.theme-christmas .calculator-container h4,
+.theme-christmas .calculator-container p,
+.theme-christmas .calculator-container label,
+.theme-christmas .tracker-description,
+.theme-christmas .summary-card span,
+.theme-christmas .summary-card strong,
+.theme-christmas .outing-section h4,
+.theme-christmas .name-locked {
+  color: #ffffff;
+
+  text-shadow:
+    0 1px 4px rgba(0, 0, 0, 0.65);
+}
+
+/* =========================================
+   CHRISTMAS INPUTS
+========================================= */
+
+.theme-christmas .calculator-container input,
+.theme-christmas .calculator-container select {
+  background: rgba(8, 25, 45, 0.30);
+
+  border-color: rgba(255, 255, 255, 0.45);
+
+  color: #ffffff;
+
+  color-scheme: dark;
+}
+
+.theme-christmas .calculator-container input:focus,
+.theme-christmas .calculator-container select:focus {
+  border-color: #bfdbfe;
+
+  box-shadow:
+    0 0 0 3px rgba(147, 197, 253, 0.22);
+}
+
+.theme-christmas .calculator-container input::placeholder {
+  color: rgba(255, 255, 255, 0.70);
+}
+
+.theme-christmas .calculator-container input:disabled,
+.theme-christmas .calculator-container select:disabled {
+  background: rgba(255, 255, 255, 0.08);
+
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.theme-christmas .calculator-container select option {
+  background: #10243a;
+
+  color: #ffffff;
+}
+
+/* =========================================
+   CHRISTMAS BUTTONS
+========================================= */
+
+.theme-christmas .calculator-container button {
+  background: rgba(255, 255, 255, 0.12);
+
+  border: 1px solid rgba(255, 255, 255, 0.40);
+
+  color: #ffffff;
+}
+
+.theme-christmas .calculator-container button:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.theme-christmas .calculator-container .secondary-button {
+  background: rgba(255, 255, 255, 0.16);
+
+  color: #ffffff;
+}
+
+.theme-christmas .calculator-container .secondary-button:hover {
+  background: rgba(255, 255, 255, 0.26);
+}
+
+/* Delete employee */
+
+.theme-christmas .calculator-container .delete-employee {
+  background: rgba(220, 38, 38, 0.35);
+
+  border-color: rgba(255, 180, 180, 0.55);
+
+  color: #ffffff;
+}
+
+.theme-christmas .calculator-container .delete-employee:hover {
+  background: rgba(185, 28, 28, 0.55);
+}
+
+/* Remove outing */
+
+.theme-christmas .calculator-container .remove-outing {
+  background: rgba(220, 38, 38, 0.20);
+
+  color: #ffffff;
+}
+
+.theme-christmas .calculator-container .remove-outing:hover {
+  background: rgba(220, 38, 38, 0.40);
+}
+
+/* =========================================
+   CHRISTMAS RESULTS
+========================================= */
+
+.theme-christmas .result,
+.theme-christmas .result-box,
+.theme-christmas .calculation-result,
+.theme-christmas .day-summary,
+.theme-christmas .tracker-summary {
+  color: #ffffff;
+}
+
+.theme-christmas .error,
+.theme-christmas .error-message,
+.theme-christmas .invalid,
+.theme-christmas .warning {
+  color: #ffb4b4;
+}
+
+/* =========================================
+   FULL SCREEN SNOWFALL
+========================================= */
+
+.snowfall {
+  position: fixed;
+
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+
+  width: 100%;
+  height: 100vh;
+
+  overflow: hidden;
+
+  pointer-events: none;
+
+  z-index: 9999;
+}
+
+.snowflake {
+  position: absolute;
+
+  top: -25px;
+
+  color: #ffffff;
+
+  user-select: none;
+
+  pointer-events: none;
+
+  text-shadow:
+    0 0 5px rgba(255, 255, 255, 0.8),
+    0 0 10px rgba(255, 255, 255, 0.4);
+
+  animation-name: snow-fall;
+
+  animation-timing-function: linear;
+
+  animation-iteration-count: infinite;
+
+  will-change: transform;
+}
+
+/* Snow animation */
+
+@keyframes snow-fall {
+  0% {
+    transform:
+      translate3d(0, -5vh, 0)
+      rotate(0deg);
+  }
+
+  50% {
+    transform:
+      translate3d(var(--snow-drift), 50vh, 0)
+      rotate(180deg);
+  }
+
+  100% {
+    transform:
+      translate3d(0, 110vh, 0)
+      rotate(360deg);
+  }
+}
+
+/* =========================================
+   SEASONAL MOBILE SUPPORT
+========================================= */
+
+@media (max-width: 650px) {
+  .seasonal-theme {
+    padding-bottom: 25px;
+  }
+
+  .theme-christmas {
+    background-attachment: scroll;
+
+    background-position: center top;
+  }
+
+  .theme-christmas .calculator-container {
+    background: rgba(8, 25, 45, 0.48);
+
+    backdrop-filter: blur(2px);
+
+    -webkit-backdrop-filter: blur(2px);
+  }
+}
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .snowflake {
+    display: none;
+
+    animation: none;
+  }
+}
+
+/* =========================================
+   CHRISTMAS ICY BLUE ACCENT
+========================================= */
+
+/* Input fields and dropdowns */
+.theme-christmas .calculator-container input,
+.theme-christmas .calculator-container select {
+  border-color: rgba(147, 197, 253, 0.45);
+}
+
+/* Active input fields */
+.theme-christmas .calculator-container input:focus,
+.theme-christmas .calculator-container select:focus {
+  border-color: #bfdbfe;
+  box-shadow: 0 0 0 3px rgba(147, 197, 253, 0.22);
+}
+
+/* Buttons */
+.theme-christmas .calculator-container button {
+  border-color: rgba(147, 197, 253, 0.4);
+}
+
+.theme-christmas .calculator-container button:hover {
+  background: rgba(147, 197, 253, 0.22);
+  border-color: #bfdbfe;
+}
+
+/* Active navbar button */
+.theme-christmas .navbar button.active,
+.theme-christmas .navbar-links button.active,
+.theme-christmas .nav-links button.active {
+  background: rgba(147, 197, 253, 0.25);
+  border-color: rgba(191, 219, 254, 0.7);
+}
+
+/* Calculator card border */
+.theme-christmas .calculator-container {
+  border-color: rgba(147, 197, 253, 0.4);
+}
+
+/* =========================================
+   MERRY CHRISTMAS GREETING
+========================================= */
+
+.theme-christmas::after {
+  content: "✦ Merry Christmas ✦";
+
+  position: fixed;
+  right: 25px;
+  bottom: 20px;
+
+  z-index: 1000;
+
+  color: #e0f2fe;
+  font-family: Georgia, serif;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 1px;
+
+  text-shadow:
+    0 0 6px rgba(191, 219, 254, 0.8),
+    0 0 14px rgba(147, 197, 253, 0.5);
+
+  pointer-events: none;
+
+  animation: christmas-glow 3s ease-in-out infinite alternate;
+}
+
+@keyframes christmas-glow {
+  from {
+    opacity: 0.7;
+    text-shadow: 0 0 5px rgba(191, 219, 254, 0.5);
+  }
+
+  to {
+    opacity: 1;
+    text-shadow:
+      0 0 10px rgba(191, 219, 254, 0.9),
+      0 0 20px rgba(147, 197, 253, 0.7);
+  }
+}
+
+@media (max-width: 600px) {
+  .theme-christmas::after {
+    right: 12px;
+    bottom: 12px;
+    font-size: 15px;
+  }
 }
 
 
-/* Employee management */
+/* =========================================
+   FALLING CHRISTMAS GIFT
+========================================= */
 
-.employee-section {
-  background: #f3f6fb;
-  padding: 18px;
-  border-radius: 12px;
-  margin: 20px 0;
-}
+.falling-gift {
+  position: fixed;
+  top: -80px;
+  z-index: 10001;
 
-.employee-section h3 {
-  margin-top: 0;
-}
-
-.employee-add-form,
-.employee-edit-form,
-.employee-actions {
   display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 15px;
-}
+  align-items: center;
+  justify-content: center;
 
-.employee-add-form input,
-.employee-edit-form input,
-.employee-section select {
-  flex: 1;
-  min-width: 150px;
-  padding: 11px;
-  border: 1px solid #ccc;
-  border-radius: 7px;
-  font-size: 15px;
-}
+  width: 60px;
+  height: 60px;
+  padding: 0;
 
-.employee-section button {
-  padding: 10px 14px;
   border: none;
-  border-radius: 6px;
-  background: #1769aa;
-  color: white;
+  background: transparent;
+
+  font-size: 43px;
+  cursor: pointer;
+
+  filter: drop-shadow(0 0 8px rgba(191, 219, 254, 0.7));
+
+  animation-name: falling-gift-animation;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+
+  pointer-events: auto;
+}
+
+.falling-gift:hover {
+  transform: scale(1.2);
+  filter: drop-shadow(0 0 14px rgba(191, 219, 254, 1));
+}
+
+@keyframes falling-gift-animation {
+  0% {
+    top: -80px;
+    transform: translateX(0) rotate(0deg);
+  }
+
+  25% {
+    transform: translateX(35px) rotate(90deg);
+  }
+
+  50% {
+    transform: translateX(-25px) rotate(180deg);
+  }
+
+  75% {
+    transform: translateX(25px) rotate(270deg);
+  }
+
+  100% {
+    top: 110vh;
+    transform: translateX(-15px) rotate(360deg);
+  }
+}
+
+/* =========================================
+   CHRISTMAS GIFT MESSAGE
+========================================= */
+
+.christmas-message-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10002;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+
+  background: rgba(2, 12, 27, 0.65);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.christmas-message {
+  position: relative;
+
+  width: min(100%, 390px);
+  padding: 35px 25px;
+
+  border: 1px solid rgba(191, 219, 254, 0.65);
+  border-radius: 20px;
+
+  background: rgba(8, 25, 45, 0.94);
+
+  box-shadow:
+    0 15px 50px rgba(0, 0, 0, 0.4),
+    0 0 25px rgba(147, 197, 253, 0.18);
+
+  color: #ffffff;
+  text-align: center;
+
+  animation: christmas-message-appear 0.35s ease-out;
+}
+
+@keyframes christmas-message-appear {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.92);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.christmas-message-close {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+
+  width: 32px;
+  height: 32px;
+
+  border: none;
+  background: transparent;
+
+  color: #bfdbfe;
+  font-size: 28px;
   cursor: pointer;
 }
 
-.employee-section .secondary-button {
-  background: #e2e8f0;
-  color: #333;
+.christmas-message-gift {
+  margin-bottom: 12px;
+  font-size: 55px;
 }
 
-.employee-section .delete-employee {
-  background: #ffe8e8;
-  color: #c62828;
+.christmas-message h2 {
+  margin: 0 0 15px;
+
+  color: #bfdbfe;
+  font-family: Georgia, serif;
+  font-size: 27px;
+
+  text-shadow: 0 0 12px rgba(147, 197, 253, 0.5);
 }
 
-.name-locked {
-  color: #267343;
-  font-size: 14px;
-  margin-bottom: 0;
-}
-
-.tracker-empty {
-  background: #f3f6fb;
-  padding: 18px;
-  border-radius: 8px;
-  color: #555;
-}
-
-.monthly-tracker select {
-  width: 100%;
-  padding: 11px;
-  border: 1px solid #ccc;
-  border-radius: 7px;
+.christmas-message p {
+  color: #f1f5f9;
   font-size: 15px;
-  background: white;
+  line-height: 1.7;
 }
 
-@media (max-width: 500px) {
-  .employee-add-form,
-  .employee-edit-form {
-    flex-direction: column;
+.christmas-message-decoration {
+  margin: 20px 0;
+  font-size: 22px;
+}
+
+.christmas-message-button {
+  padding: 11px 25px;
+
+  border: 1px solid rgba(191, 219, 254, 0.7);
+  border-radius: 25px;
+
+  background: rgba(147, 197, 253, 0.2);
+  color: #ffffff;
+
+  font-weight: 600;
+  cursor: pointer;
+
+  transition: background 0.2s;
+}
+
+.christmas-message-button:hover {
+  background: rgba(147, 197, 253, 0.35);
+}
+
+@media (max-width: 600px) {
+  .falling-gift {
+    font-size: 36px;
   }
 
-  .employee-add-form button,
-  .employee-edit-form button {
-    width: 100%;
+  .christmas-message {
+    padding: 30px 20px;
+  }
+
+  .christmas-message h2 {
+    font-size: 24px;
   }
 }
